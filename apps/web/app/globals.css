@@ -1,5 +1,65 @@
 @import '@estacao/ui/tokens.css';
 
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); }
-a { color: inherit; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; font-family: var(--font-inter), system-ui, sans-serif; font-size: 16px; line-height: 1.5;
+  color: var(--tx); background: radial-gradient(1100px 600px at 75% -15%, var(--amb), transparent 60%), var(--bg);
+  background-attachment: fixed; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--acc); text-decoration: none; }
+a:hover { color: var(--tx); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Símbolo da Estação: o desenho original como máscara, tingido com um tom suave */
+.sym { display: block; aspect-ratio: 400 / 184; background: var(--sym); -webkit-mask: url('/simbolo.png') center / contain no-repeat; mask: url('/simbolo.png') center / contain no-repeat; }
+
+/* Superfícies */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); transition: border-color var(--fast) ease; }
+a.card:hover, .card.hov:hover { border-color: var(--line-2); }
+
+/* Texto */
+.h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.lbl { font-size: 14px; font-weight: 500; color: var(--tx-2); }
+.sub { font-size: 14px; color: var(--tx-3); }
+.val { font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; white-space: nowrap; }
+
+/* Situação: símbolo + palavra, nunca só cor */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1.6; padding: 1px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.pill-bom { background: var(--acc-bg); color: var(--acc); }
+.pill-atencao { background: var(--warn-bg); color: var(--warn); }
+.pill-perto, .pill-neutro { background: var(--surface-2); color: var(--tx-2); border-color: var(--line); }
+.pill-insuficiente { color: var(--tx-2); border: 1px dashed var(--line-2); }
+
+/* Botões e links de ação */
+.btn { min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--surface); color: var(--tx); font-size: 15px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color var(--fast) ease, transform 80ms ease; }
+.btn:hover { background: var(--surface-2); color: var(--tx); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--brand); border-color: transparent; color: var(--brand-tx); }
+.btn-primary:hover { background: var(--brand); color: var(--brand-tx); filter: brightness(1.08); }
+.link { background: none; border: 0; padding: 0; min-height: 40px; display: inline-flex; align-items: center; color: var(--acc); font-size: 15px; font-weight: 500; cursor: pointer; }
+.link:hover { color: var(--tx); }
+
+/* Controle segmentado (nível, unidade) */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.seg a { min-height: 40px; padding: 0 16px; border-radius: 9px; display: inline-flex; align-items: center; color: var(--tx-2); font-size: 15px; font-weight: 500; transition: background-color var(--fast) ease, color var(--fast) ease; }
+.seg a:hover { color: var(--tx); }
+.seg a[aria-current='page'] { background: var(--surface); color: var(--tx); box-shadow: 0 0 0 1px var(--line-2); }
+
+/* Grade bento */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+@media (max-width: 1240px) { .s3 { grid-column: span 6; } }
+@media (max-width: 1000px) { .s4, .s6, .s8 { grid-column: span 12; } }
+@media (max-width: 640px) { .s3 { grid-column: span 12; } .grid { gap: 12px; } }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.enter { animation: fade-up var(--base) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}

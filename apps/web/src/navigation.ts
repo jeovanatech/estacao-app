@@ -21,7 +21,7 @@ export const NAVIGATION: NavArea[] = [
   {
     key: 'visao-geral',
     label: 'Visão geral',
-    modules: [{ key: 'dashboard', label: 'Dashboard', href: '/dashboard', status: 'em_breve' }],
+    modules: [{ key: 'dashboard', label: 'Dashboard', href: '/dashboard', status: 'disponivel' }],
   },
   {
     key: 'comercial',

@@ -1,63 +1,66 @@
 /*
- * Tokens do design system do Estação App.
- * Cores da marca extraídas do logotipo oficial: verde #1F4E33 (principal) e laranja #EB7C43 (destaque).
- * PROVISÓRIO até a aprovação da proposta visual (Etapa 2): trocar valores aqui não exige mudar componentes.
+ * Tokens do design system do Estação App · direção Quiet Tech (aprovada em 08/12/2026).
+ * Escuro é o padrão; o claro vale quando o aparelho pede (prefers-color-scheme) ou quando
+ * o usuário fixa a preferência (html[data-tema]). Trocar valores aqui não exige mudar componentes.
+ * Laranja só para alerta e desvio. Sem amarelo.
  */
+:root, :root[data-tema='escuro'] {
+  color-scheme: dark;
+  --bg: #0e1210;
+  --amb: rgba(120, 160, 138, 0.10);
+  --surface: #151a17;
+  --surface-2: #1b211e;
+  --line: rgba(226, 234, 229, 0.08);
+  --line-2: rgba(226, 234, 229, 0.16);
+  --tx: #e6ebe7;
+  --tx-2: #a9b2ad;
+  --tx-3: #8e9792;
+  --acc: #8fb59e;
+  --acc-bg: rgba(143, 181, 158, 0.12);
+  --brand: #3e7a59;
+  --brand-tx: #f3f6f4;
+  --warn: #ec9767;
+  --warn-bg: rgba(236, 151, 103, 0.12);
+  --sym: #bfd0c6;
+  --chart-a: #8fb59e;
+  --chart-b: rgba(226, 234, 229, 0.20);
+  --grid: rgba(226, 234, 229, 0.06);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --glass: rgba(21, 26, 23, 0.78);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema='escuro']) {
+    color-scheme: light;
+    --bg: #f2f3f0; --amb: rgba(62, 122, 89, 0.07); --surface: #fafbf9; --surface-2: #f3f5f2;
+    --line: rgba(24, 32, 28, 0.09); --line-2: rgba(24, 32, 28, 0.18);
+    --tx: #18201c; --tx-2: #4f5a54; --tx-3: #646f69;
+    --acc: #2f6a4a; --acc-bg: rgba(47, 106, 74, 0.09); --brand: #2f6a4a; --brand-tx: #f7f9f7;
+    --warn: #b3561f; --warn-bg: rgba(200, 100, 46, 0.10); --sym: #2f4a3b;
+    --chart-a: #4f8a69; --chart-b: rgba(24, 32, 28, 0.14); --grid: rgba(24, 32, 28, 0.06);
+    --shadow: 0 1px 2px rgba(24, 32, 28, 0.05); --glass: rgba(250, 251, 249, 0.82);
+  }
+}
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --bg: #f2f3f0; --amb: rgba(62, 122, 89, 0.07); --surface: #fafbf9; --surface-2: #f3f5f2;
+  --line: rgba(24, 32, 28, 0.09); --line-2: rgba(24, 32, 28, 0.18);
+  --tx: #18201c; --tx-2: #4f5a54; --tx-3: #646f69;
+  --acc: #2f6a4a; --acc-bg: rgba(47, 106, 74, 0.09); --brand: #2f6a4a; --brand-tx: #f7f9f7;
+  --warn: #b3561f; --warn-bg: rgba(200, 100, 46, 0.10); --sym: #2f4a3b;
+  --chart-a: #4f8a69; --chart-b: rgba(24, 32, 28, 0.14); --grid: rgba(24, 32, 28, 0.06);
+  --shadow: 0 1px 2px rgba(24, 32, 28, 0.05); --glass: rgba(250, 251, 249, 0.82);
+}
+
 :root {
-  /* Marca */
-  --brand-green-900: #10291b;
-  --brand-green-800: #163a26;
-  --brand-green-700: #1f4e33; /* cor principal */
-  --brand-green-500: #3f7a57;
-  --brand-green-300: #8fbf9f;
-  --brand-orange-500: #eb7c43; /* destaque, usar com parcimônia */
-  --brand-orange-300: #f4a97f;
-
-  /* Superfícies (tema escuro) */
-  --surface-page: #0b120e;
-  --surface-raised: #111c16;
-  --surface-overlay: #17251d;
-  --border-subtle: #1f3127;
-  --border-strong: #2d4537;
-
-  /* Texto: contraste mínimo WCAG AA sobre --surface-page */
-  --text-primary: #eef3ef;
-  --text-secondary: #a9b8ae;
-  --text-muted: #7c8d82;
-  --text-on-brand: #ffffff;
-
-  /* Estados de alerta (dessaturados) */
-  --status-critical: #e5604d;
-  --status-warning: #e3b04b;
-  --status-opportunity: #5fb98a;
-  --status-info: #6f9fd8;
-
-  /* Gráficos */
-  --chart-current: var(--brand-green-300);
-  --chart-comparison: #5c6f64;
-  --chart-highlight: var(--brand-orange-500);
-  --chart-goal-line: var(--text-secondary);
-  --chart-grid: #1c2a22;
-
-  /* Tipografia */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.75rem;
-  --font-size-display: 2.5rem;
-
-  /* Espaçamento (base 4 px) e forma */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  /* Forma e ritmo: grade de 4 px */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --sidebar: 248px;
+  --sidebar-closed: 68px;
+  /* Movimento: só transform e opacity, 150 a 250 ms */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 150ms;
+  --base: 220ms;
 }
