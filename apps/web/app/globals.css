@@ -1,0 +1,5 @@
+@import '@estacao/ui/tokens.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); }
+a { color: inherit; }

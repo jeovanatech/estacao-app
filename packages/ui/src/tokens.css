@@ -1,0 +1,63 @@
+/*
+ * Tokens do design system do Estação App.
+ * Cores da marca extraídas do logotipo oficial: verde #1F4E33 (principal) e laranja #EB7C43 (destaque).
+ * PROVISÓRIO até a aprovação da proposta visual (Etapa 2): trocar valores aqui não exige mudar componentes.
+ */
+:root {
+  /* Marca */
+  --brand-green-900: #10291b;
+  --brand-green-800: #163a26;
+  --brand-green-700: #1f4e33; /* cor principal */
+  --brand-green-500: #3f7a57;
+  --brand-green-300: #8fbf9f;
+  --brand-orange-500: #eb7c43; /* destaque, usar com parcimônia */
+  --brand-orange-300: #f4a97f;
+
+  /* Superfícies (tema escuro) */
+  --surface-page: #0b120e;
+  --surface-raised: #111c16;
+  --surface-overlay: #17251d;
+  --border-subtle: #1f3127;
+  --border-strong: #2d4537;
+
+  /* Texto: contraste mínimo WCAG AA sobre --surface-page */
+  --text-primary: #eef3ef;
+  --text-secondary: #a9b8ae;
+  --text-muted: #7c8d82;
+  --text-on-brand: #ffffff;
+
+  /* Estados de alerta (dessaturados) */
+  --status-critical: #e5604d;
+  --status-warning: #e3b04b;
+  --status-opportunity: #5fb98a;
+  --status-info: #6f9fd8;
+
+  /* Gráficos */
+  --chart-current: var(--brand-green-300);
+  --chart-comparison: #5c6f64;
+  --chart-highlight: var(--brand-orange-500);
+  --chart-goal-line: var(--text-secondary);
+  --chart-grid: #1c2a22;
+
+  /* Tipografia */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-display: 2.5rem;
+
+  /* Espaçamento (base 4 px) e forma */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
