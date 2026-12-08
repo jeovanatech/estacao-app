@@ -27,7 +27,7 @@ Build de produção do Next.js 16, página inicial provisória, medido com Chrom
 |---|---|---|---|---|
 | 1 | Página provisória | Logo em `<img>` com `width` sem `height` | CLS de 0,098 no celular, no limite da meta | Usar `next/image` com dimensões declaradas. A página provisória será substituída na Etapa 3 já com isso. |
 | 2 | `public/logo-estacao-branca.png` | PNG de 54 KB e 763×613 px, exibido com 160 px | Peso desnecessário na primeira dobra | Logo vetorial (SVG) ou versões AVIF/WebP no tamanho exibido. O arquivo vetorial também habilita a animação de abertura traço a traço. |
-| 3 | Fontes | Hoje não há fonte web; a proposta usa Geist e Instrument Serif | Risco de CLS e atraso no texto | `next/font` auto-hospedado, só os pesos usados, `display: swap` com fallback ajustado. |
+| 3 | Fontes | Hoje não há fonte web; a proposta usa uma única família (Inter, Geist ou Manrope) | Risco de CLS e atraso no texto | `next/font` auto-hospedado, só os pesos usados, `display: swap` com fallback ajustado. |
 | 4 | Esquema do banco | `sale_item` sem índice por venda; `payment` sem índice por categoria | Consultas de CMV e de ticket podem varrer a tabela inteira com o crescimento do histórico | Adicionar índices `sale_item(sale_id)` e `payment(unit, category_id, paid_on)` na Etapa 3, com migração revisável. |
 | 5 | CI | Não há verificação automática de performance | Regressões passariam despercebidas | Adicionar Lighthouse CI com orçamento por rota (LCP, CLS, JS inicial) a partir da Etapa 3. Ferramenta gratuita. |
 

@@ -30,7 +30,7 @@ Regras práticas:
 - **Sincronização em segundo plano.** O HITS é lido pelo worker. A interface só mostra "Atualizando…" num chip discreto; nunca trava a tela.
 - **Componentes de servidor por padrão.** Só vira componente de cliente o que tem interação. Gráficos são carregados sob demanda.
 - **Imagens otimizadas.** Fotos em AVIF/WebP, no tamanho exibido, com `width` e `height` declarados (evita CLS), lazy fora da primeira dobra. Fotos só em abertura, login, boas-vindas e cards de acesso a módulos.
-- **Fontes.** No máximo duas famílias (Geist e Instrument Serif), auto-hospedadas via `next/font`, com fallback de métricas ajustadas.
+- **Fonte.** Uma única família tipográfica (Inter recomendada; Geist e Manrope em avaliação), auto-hospedada via `next/font`, só com os pesos usados e fallback de métricas ajustadas. Sem serifas nem itálicos decorativos.
 
 ## 2. Vidro, profundidade e movimento sem custo
 
