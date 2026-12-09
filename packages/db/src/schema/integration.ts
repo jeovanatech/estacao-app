@@ -1,5 +1,5 @@
 import { integer, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
-import { id, sourceSystem } from './_shared';
+import { businessUnit, id, sourceSystem } from './_shared';
 
 export const syncStatus = pgEnum('sync_status', ['em_andamento', 'sucesso', 'parcial', 'falha']);
 
@@ -7,6 +7,8 @@ export const syncStatus = pgEnum('sync_status', ['em_andamento', 'sucesso', 'par
 export const syncRun = pgTable('sync_run', {
   id: id(),
   sourceSystem: sourceSystem().notNull(),
+  /** Operação sincronizada. Cada operação pode ter fonte e horário próprios. */
+  unit: businessUnit(),
   category: text().notNull(),
   status: syncStatus().notNull().default('em_andamento'),
   startedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

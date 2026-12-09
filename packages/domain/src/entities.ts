@@ -6,7 +6,7 @@ import type { BusinessUnit } from './units';
  * Entidades normalizadas do domínio. Não conhecem o formato do HITS.
  * Todo registro vindo de fonte externa carrega `SourceTrace`.
  */
-export type SourceSystem = 'mock' | 'hits_api' | 'hits_file' | 'hits_browser' | 'app';
+export type SourceSystem = 'mock' | 'hits_mcp' | 'hits_api' | 'hits_file' | 'hits_browser' | 'app';
 
 export interface SourceTrace {
   sourceSystem: SourceSystem;

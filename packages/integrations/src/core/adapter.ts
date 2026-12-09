@@ -1,4 +1,4 @@
-import type { Customer, Payment, Reservation, Room, Sale, SourceSystem, StayNight } from '@estacao/domain';
+import type { BusinessUnit, Customer, Payment, Reservation, Room, Sale, SourceSystem, StayNight } from '@estacao/domain';
 
 /**
  * Contrato único para toda fonte de dados (simulada, arquivos, API, robô autorizado).
@@ -36,8 +36,10 @@ export interface SourceBatch<C extends DataCategory> {
 }
 
 export interface SourceAdapter {
-  readonly id: 'mock' | 'hits-files' | 'hits-api' | 'hits-browser';
+  readonly id: 'mock' | 'hits-mcp' | 'hits-files' | 'hits-api' | 'hits-browser';
   readonly sourceSystem: SourceSystem;
+  /** Operações que esta fonte cobre. O HITS cobre só a pousada. */
+  readonly units: readonly BusinessUnit[];
   capabilities(): readonly DataCategory[];
   healthCheck(): Promise<ConnectionStatus>;
   pull<C extends DataCategory>(category: C, options?: PullOptions): AsyncIterable<SourceBatch<C>>;

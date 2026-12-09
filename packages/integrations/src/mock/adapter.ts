@@ -8,6 +8,7 @@ const BATCH_SIZE = 1000;
 export class MockAdapter implements SourceAdapter {
   readonly id = 'mock' as const;
   readonly sourceSystem = 'mock' as const;
+  readonly units = ['pousada', 'restaurante'] as const;
   private dataset: MockDataset | undefined;
 
   constructor(private readonly options: { until?: Date; seed?: number } = {}) {}

@@ -1,6 +1,6 @@
 import { bigint, pgEnum, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
-export const sourceSystem = pgEnum('source_system', ['mock', 'hits_api', 'hits_file', 'hits_browser', 'app']);
+export const sourceSystem = pgEnum('source_system', ['mock', 'hits_mcp', 'hits_api', 'hits_file', 'hits_browser', 'app']);
 export const businessUnit = pgEnum('business_unit_key', ['pousada', 'restaurante']);
 export const scope = pgEnum('scope', ['geral', 'pousada', 'restaurante']);
 
