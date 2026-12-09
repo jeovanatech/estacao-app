@@ -8,6 +8,9 @@ import { usingSimulatedData } from '@/env';
 import { brlShort, change, pct, pctRound } from '@/lib/format';
 import { STATUS_TEXT, kpiText } from '@/lib/kpi-text';
 import { buildDashboard, type DashboardModel } from '@/server/dashboard';
+import { unitSources } from '@/server/sources';
+import { SourceStatus } from '@/components/source-status';
+import { scopeCoverage } from '@estacao/domain';
 import { simulatedDataset } from '@/server/simulated';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -36,6 +39,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const now = new Date();
   const today = toLocalDate(now);
   // Hoje só há a fonte simulada. Com o HITS, esta leitura passa a vir dos snapshots do banco.
+  const sources = unitSources(today);
+  const coverage = scopeCoverage(scope, sources, today);
   const model = buildDashboard(simulatedDataset(today), { scope, preset, today });
   const dateText = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Fortaleza' }).format(now);
 
@@ -48,10 +53,31 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </nav>
         <span style={{ fontSize: 15, color: 'var(--tx-2)' }}>{LEVELS.find((l) => l.key === level)!.question}</span>
       </div>
-      {level === 'executiva' && <Executiva m={model} query={query} prev={PREV_LABEL[preset]} />}
-      {level === 'analise' && <Analise m={model} />}
-      {level === 'plano' && <Plano m={model} simulated={usingSimulatedData} />}
+      <SourceStatus sources={sources} />
+      {!coverage.complete && <Indisponivel missing={coverage.missing} mixes={coverage.mixesSimulatedAndReal} query={query} />}
+      {coverage.complete && level === 'executiva' && <Executiva m={model} query={query} prev={PREV_LABEL[preset]} />}
+      {coverage.complete && level === 'analise' && <Analise m={model} />}
+      {coverage.complete && level === 'plano' && <Plano m={model} simulated={usingSimulatedData} />}
     </>
+  );
+}
+
+/** Mostrado quando o escopo não tem dados de todas as operações: nunca exibe resultado parcial como consolidado. */
+function Indisponivel({ missing, mixes, query }: { missing: string[]; mixes: boolean; query: Query }) {
+  const nomes = missing.map((u) => (u === 'pousada' ? 'da pousada' : 'do restaurante')).join(' e ');
+  return (
+    <section className="card enter" role="status" style={{ maxWidth: 720 }}>
+      <h2 className="h2">Consolidado indisponível</h2>
+      <p className="sub" style={{ fontSize: 16, marginTop: 8 }}>
+        {mixes
+          ? 'Uma operação está com dados reais e a outra com dados simulados. Os dois tipos nunca são somados.'
+          : `Ainda faltam os dados ${nomes} deste período. Somar só uma operação mostraria um resultado que não é o da Estação inteira.`}
+      </p>
+      <div className="row" style={{ marginTop: 16, flexWrap: 'wrap' }}>
+        <Link className="btn" href={href('/dashboard', query, { unidade: 'pousada' })}>Ver a pousada</Link>
+        <Link className="btn" href={href('/dashboard', query, { unidade: 'restaurante' })}>Ver o restaurante</Link>
+      </div>
+    </section>
   );
 }
 
